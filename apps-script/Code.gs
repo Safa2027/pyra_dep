@@ -9,7 +9,7 @@ const HEADERS = ["Request ID", "Date/heure", "Nom complet", "Marque", "E-mail", 
   "Budget estimé", "Livraison souhaitée", "Description", "Langue", "URL de référence", "Consentement", "Statut", "Notes de suivi"];
 const SERVICES = { "logo": "Logo", "logo-mini-kit": "Logo + Mini Kit", "full-identity": "Identité complète", "instagram-kit": "Kit profil Instagram",
   "post": "Post / Story", "pack-9-posts": "Pack de 9 posts", "poster": "Affiche / Flyer", "menu": "Design de menu", "reel": "Montage Reel",
-  "pack-4-reels": "Pack de 4 Reels", "monthly": "Contenu mensuel", "full-set": "THE FULL SET", "custom": "Pack sur mesure" };
+  "pack-4-reels": "Pack de 4 Reels", "monthly": "Contenu mensuel", "full-set": "THE FULL SET", "custom": "Pack sur mesure", "advice": "Besoin de conseil" };
 const LANGS = ["Français", "العربية / Darija", "English"];
 
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

@@ -20,7 +20,7 @@ export function Work() {
     const el = ref.current!;
     const measure = () => { setW.current = (el.children[n] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft; };
     measure(); el.scrollLeft = setW.current;
-    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches); // pas d'autoplay sur mobile
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [n]);
@@ -51,13 +51,14 @@ export function Work() {
     el.scrollBy({ left: d * step, behavior: reduce ? "auto" : "smooth" });
   };
   const set = (k: "hover" | "focus" | "touch", v: boolean) => { hold.current[k] = v; };
-  const btn = "border border-ink p-3 hover:bg-ink hover:text-paper";
+  const btn = "flex h-12 w-12 items-center justify-center border-2 border-ink hover:bg-ink hover:text-paper";
 
   return (
     <section id="work" className="py-14">
       <div className="mx-auto max-w-7xl px-5">
-        <p className="label">01 — Selected work</p>
+        <p className="label">01 — Projets</p>
         <h2 className="h-display mt-3 text-5xl md:text-8xl">Good ideas deserve better design.</h2>
+        <p className="mt-3 max-w-xl text-lg">Cinq projets concept qui montrent ce que PYRA peut créer : identités, packaging, réseaux sociaux et affiches. Ce ne sont pas des commandes de clients.</p>
         <div className="mt-6 flex items-center gap-3">
           <button onClick={() => go(-1)} aria-label="Projet précédent" className={btn}><ArrowLeft size={18} /></button>
           <button onClick={() => go(1)} aria-label="Projet suivant" className={btn}><ArrowRight size={18} /></button>

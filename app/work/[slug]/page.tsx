@@ -24,9 +24,9 @@ export default function Project({ params }: { params: { slug: string } }) {
     <>
       <Nav />
       <main id="main" className="mx-auto max-w-7xl px-5 py-8">
-        <Link href="/#work" className="label hover:text-brick">← Retour au portfolio</Link>
+        <Link href="/#work" className="link">← Retour au portfolio</Link>
         <div className="relative mt-4 aspect-[4/3] overflow-hidden md:aspect-[21/9]"><Cover p={p} sizes="100vw" priority /></div>
-        {p.provisional && <p className="label mt-2 text-brick">Visuel de référence provisoire, non réalisé par PYRA : à remplacer avant publication.</p>}
+        {p.provisional && <p className="label mt-2 text-rust">Visuel de référence provisoire, non réalisé par PYRA : à remplacer avant publication.</p>}
         <p className="label mt-8">Concept project · {p.industry}</p>
         <h1 className="h-display mt-2 text-7xl md:text-[10vw]">{p.title}</h1>
         <p className="mt-3 max-w-2xl text-xl">{p.summary}</p>
@@ -49,9 +49,9 @@ export default function Project({ params }: { params: { slug: string } }) {
         <H>Typographies</H><p className="h-display text-4xl">{p.fonts[0]}</p><p className="label mt-1">{p.fonts.slice(1).join(" · ")}</p>
         <H>Livrables</H><p className="text-lg">{p.services.join(" · ")}</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link href={serviceHref(similar[p.slug] ?? "full-set")} className="label bg-ink px-8 py-4 text-center text-paper hover:bg-brick">Démarrer un projet similaire ↗</Link>
-          <Link href="/#work" className="label border border-ink px-8 py-4 text-center hover:bg-olive">Retour au portfolio</Link></div>
-        <p className="label mt-8 text-brick">Concept project : projet fictif illustratif, non commandé par un client.</p>
+          <Link href={serviceHref(similar[p.slug] ?? "full-set")} className="btn-primary">Démarrer un projet similaire ↗</Link>
+          <Link href="/#work" className="btn-secondary">Retour au portfolio</Link></div>
+        <p className="label mt-8 text-rust">Concept project : projet fictif illustratif, non commandé par un client.</p>
       </main>
       <Footer />
     </>

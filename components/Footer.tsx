@@ -1,20 +1,28 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import { Logo } from "./Logo";
+
+const links = [["Accueil", "/"], ["Projets", "/#work"], ["Services", "/services"], ["Contact", "/contact"]];
+
 export function Footer() {
   return (
     <footer className="bg-ink text-paper">
-      <div className="mx-auto max-w-7xl px-5 py-14">
-        <Logo variant="paper" className="h-auto w-full max-w-4xl" />
-        <p className="mt-2 text-brick">{site.tagline}</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          <nav aria-label="Pied de page" className="label flex flex-wrap gap-4">
-            <a href="/#work" className="hover:text-brick">Work</a><a href="/#services" className="hover:text-brick">Services</a>
-            <a href="/#studio" className="hover:text-brick">Studio</a><a href="/contact" className="hover:text-brick">Contact</a></nav>
-          <p className="label"><a href={site.instagram} className="hover:text-brick">Instagram ↗</a></p>
-          <p className="label"><a href={`mailto:${site.email}`} className="hover:text-brick">{site.email}</a></p>
+      <div className="mx-auto max-w-7xl px-5 py-8">
+        <div className="grid gap-6 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-4">
+            <Logo variant="paper" className="h-8 w-auto" />
+            <p className="mt-2 max-w-xs text-sm">Identités visuelles, réseaux sociaux et Reels pour les marques qui veulent se démarquer.</p>
+          </div>
+          <nav aria-label="Pied de page" className="md:col-span-3">
+            <ul className="grid grid-cols-2 gap-x-4">{links.map(([l, h]) => <li key={h}><Link href={h} className="inline-flex min-h-11 items-center text-sm hover:underline">{l}</Link></li>)}</ul>
+          </nav>
+          <ul className="md:col-span-3">
+            <li><a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm hover:underline">Instagram {site.instagramHandle}<span className="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm hover:underline">WhatsApp {site.phone}<span className="sr-only"> (nouvel onglet)</span></a></li>
+          </ul>
+          <div className="md:col-span-2"><Link href="/contact" className="btn-primary-dark w-full">Démarrer un projet</Link></div>
         </div>
-        <div className="label mt-10 flex justify-between border-t border-paper/30 pt-4">
-          <span>© {new Date().getFullYear()} PYRA</span><a href="/#main" className="hover:text-brick">Retour en haut ↑</a></div>
+        <p className="label mt-4 border-t border-paper/30 pt-3">© {new Date().getFullYear()} PYRA</p>
       </div>
     </footer>
   );

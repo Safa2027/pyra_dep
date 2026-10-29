@@ -20,9 +20,9 @@ export const fullSet = {
 
 // Familles affichées sur la home ; les prix « à partir de » sont calculés depuis `services`.
 export const families = [
-  { id: "brand", name: "Brand Identity", desc: "Logo, palette, typographie : le socle visuel de votre marque.", ids: ["logo", "logo-mini-kit", "full-identity"] },
-  { id: "social", name: "Social Design", desc: "Posts, affiches, menus : un style cohérent partout où l'on vous voit.", ids: ["instagram-kit", "post", "pack-9-posts", "poster", "menu"] },
-  { id: "motion", name: "Motion & Content", desc: "Reels et contenu mensuel montés à partir de vos propres images.", ids: ["reel", "pack-4-reels", "monthly"] },
+  { id: "brand", name: "Brand Identity", desc: "Logo, palette, typographie : le socle visuel de votre marque.", forWho: "Commerces et marques émergentes sans identité claire.", solves: "Une marque qui ressemble à toutes les autres et manque de cohérence.", ids: ["logo", "logo-mini-kit", "full-identity"] },
+  { id: "social", name: "Social Design", desc: "Posts, affiches, menus : un style cohérent partout où l'on vous voit.", forWho: "Cafés, restaurants, boutiques et créateurs qui publient régulièrement.", solves: "Des publications disparates : un style unique et des fichiers prêts à publier ou imprimer.", ids: ["instagram-kit", "post", "pack-9-posts", "poster", "menu"] },
+  { id: "motion", name: "Motion & Content", desc: "Reels et contenu mensuel montés à partir de vos propres images.", forWho: "Marques qui filment, ou peuvent filmer, leurs produits ou leur lieu.", solves: "Des vidéos brutes inutilisées, transformées en Reels courts avec sous-titres et musique.", ids: ["reel", "pack-4-reels", "monthly"] },
 ];
 export const startingPrice = (ids: string[]) => Math.min(...services.filter((s) => ids.includes(s.id)).map((s) => s.launch));
 
@@ -33,6 +33,6 @@ export const blurbs: Record<string, string> = {
   "poster": "Une affiche ou un flyer prêt pour l'imprimeur.", "menu": "Un menu lisible, à l'image de votre lieu.",
   "reel": "Un Reel dynamique monté avec vos images.", "pack-4-reels": "Quatre Reels dans un même style.", "monthly": "Un mois de contenu régulier, sans y penser.",
 };
-export const serviceOptions = [...services.map((s) => ({ id: s.id, name: s.name })), { id: fullSet.id, name: fullSet.name }, { id: "custom", name: "Pack sur mesure" }];
+export const serviceOptions = [...services.map((s) => ({ id: s.id, name: s.name })), { id: fullSet.id, name: fullSet.name }, { id: "custom", name: "Pack sur mesure" }, { id: "advice", name: "Je ne suis pas sûr(e) : besoin de conseil" }];
 // Lien vers le formulaire avec présélection (identifiant validé côté formulaire).
 export const serviceHref = (id: string) => `/contact?service=${encodeURIComponent(id)}`;

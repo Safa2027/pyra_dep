@@ -1,7 +1,16 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body { @apply bg-paper text-ink font-sans antialiased overflow-x-hidden; }
-:focus-visible { outline: 3px solid #D95D39; outline-offset: 3px; }
+/* Focus à deux tons : visible sur fonds clairs (encre) comme sombres (beige). */
+:focus-visible { outline: 3px solid #252522; outline-offset: 2px; box-shadow: 0 0 0 6px #E7D8C4; }
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center px-6 py-3 text-center font-mono text-xs font-bold uppercase tracking-widest transition-colors; }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-forest active:bg-black disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-secondary { @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-paper active:bg-black active:text-paper; }
+  .btn-primary-dark { @apply btn bg-paper text-ink hover:bg-olive active:bg-olive disabled:opacity-50; }
+  .btn-secondary-dark { @apply btn border-2 border-paper text-paper hover:bg-paper hover:text-ink; }
+  .link { @apply inline-flex min-h-11 items-center font-mono text-xs font-bold uppercase tracking-widest underline underline-offset-4 hover:no-underline; }
+}
 .label { @apply font-mono text-[11px] uppercase tracking-widest; }
 .h-display { @apply font-display uppercase leading-[0.9] tracking-tight; }
 .grain::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:multiply;
