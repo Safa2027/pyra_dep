@@ -24,7 +24,7 @@ export const site = {
   formProvider: (process.env.NEXT_PUBLIC_FORM_PROVIDER === "appsscript" ? "appsscript" : "formspree") as "appsscript" | "formspree",
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "",
   nav: [
-    { label: "Projets", href: "/#work" }, { label: "Services", href: "/services" },
+    { label: "Services", href: "/services" },
     { label: "Studio", href: "/#studio" }, { label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" },
   ],
 };

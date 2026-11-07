@@ -31,7 +31,7 @@ Alternative : Formspree avec son intégration Google Sheets (selon votre offre).
 
 ## Où modifier quoi
 - Coordonnées, navigation, WhatsApp : `data/site.ts` (remplacer les `PLACEHOLDER`).
-- Prix : `data/services.ts` (source unique). Projets : `data/projects.ts`. FAQ : `data/faq.ts`.
+- Prix : `data/services.ts` (source unique). FAQ : `data/faq.ts`.
 - Logo officiel : déposer dans `public/brand/` et remplacer `components/Logo.tsx`. Favicon : `app/icon.svg`. Image de partage : `public/brand/og.png` (1200×630).
 
 ## Déploiement Vercel
@@ -39,9 +39,6 @@ Importer le dépôt sur vercel.com, ajouter les deux variables d'environnement, 
 
 ## Page /contact
 Le formulaire est sur `/contact` (menu « Démarrer un projet »). L'accueil n'a qu'un bandeau d'appel vers cette page. E-mail du studio : `data/site.ts` (`pyra.design.agency@gmail.com`). Pour les notifications Apps Script, mettre la propriété de script `NOTIFY_EMAIL` à cette adresse.
-
-## Assets à remplacer
-Les 4 visuels de `public/projects/{cafe,boutique,waqar,aura}/` (`cover.jpg` = couverture recadrée, `board.jpg` = planche complète) sont des images de **référence provisoires créées par des tiers** (la planche Luné affiche même l'e-mail d'un autre designer). Ne pas les publier comme travaux PYRA : remplacer par des visuels PYRA, puis retirer `provisional: true` dans `data/projects.ts`. Le projet « fitness » n'a pas d'image : sa couverture est typographique.
 
 ## Formulaire en 3 étapes
 Étape 1 besoin (prestation, description, « besoin de conseil »), étape 2 projet (marque, budget, date, lien), étape 3 coordonnées + consentement (non pré-coché). Les valeurs sont conservées en revenant en arrière ; le bouton d'envoi est verrouillé pendant l'envoi ; le succès n'est affiché que si Apps Script répond `{ok:true}` (ou Formspree 2xx).

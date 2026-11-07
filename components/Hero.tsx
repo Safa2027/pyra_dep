@@ -18,7 +18,6 @@ export function Hero() {
             <Link href="/contact" className="btn-primary">Démarrer un projet</Link>
             <Link href="/services" className="btn-secondary">Voir les services</Link>
           </div>
-          <a href="#work" className="link mt-2">Découvrir nos projets ↓</a>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Logo } from "./Logo";
 
-const links = [["Accueil", "/"], ["Projets", "/#work"], ["Services", "/services"], ["Contact", "/contact"]];
+const links = [["Accueil", "/"], ["Services", "/services"], ["Contact", "/contact"]];
 
 export function Footer() {
   return (
